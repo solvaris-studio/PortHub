@@ -37,4 +37,4 @@ PortHub is an early preview. This page lists what has shipped, what is known to 
 
 - Hosting, downloading or linking to ROMs, ISOs, BIOS files or game assets.
 
-Suggestions and bug reports are welcome as [issues](https://github.com/DrummingBird1/PortHub/issues).
+Suggestions and bug reports are welcome as [issues](https://github.com/solvaris-studio/PortHub/issues).

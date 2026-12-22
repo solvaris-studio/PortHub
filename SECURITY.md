@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report privately via **[GitHub private vulnerability reporting](https://github.com/DrummingBird1/PortHub/security/advisories/new)**. Do not open a public issue. We aim to reply within 7 days and to publish a fix and advisory within 90 days.
+Please report privately via **[GitHub private vulnerability reporting](https://github.com/solvaris-studio/PortHub/security/advisories/new)**. Do not open a public issue. We aim to reply within 7 days and to publish a fix and advisory within 90 days.
 
 ## Scope
 

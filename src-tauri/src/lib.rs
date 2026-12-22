@@ -469,7 +469,7 @@ mod tests {
 
     #[test]
     fn only_plain_github_links_are_allowed() {
-        assert!(allowed_link("https://github.com/DrummingBird1/PortHub"));
+        assert!(allowed_link("https://github.com/solvaris-studio/PortHub"));
         assert!(allowed_link("https://github.com/o/r/releases/tag/v1.0"));
         assert!(!allowed_link("https://github.com/"));
         assert!(!allowed_link("http://github.com/o/r"));

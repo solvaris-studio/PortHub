@@ -42,5 +42,5 @@ First public early preview.
 - Add to Steam (non-Steam shortcut, with a backup of `shortcuts.vdf`).
 - Windows NSIS installer, Linux AppImage and .deb, with SHA256SUMS.
 
-[0.0.2]: https://github.com/DrummingBird1/PortHub/releases/tag/v0.0.2
-[0.0.1]: https://github.com/DrummingBird1/PortHub/releases/tag/v0.0.1
+[0.0.2]: https://github.com/solvaris-studio/PortHub/releases/tag/v0.0.2
+[0.0.1]: https://github.com/solvaris-studio/PortHub/releases/tag/v0.0.1

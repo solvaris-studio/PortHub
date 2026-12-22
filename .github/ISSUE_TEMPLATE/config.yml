@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/DrummingBird1/PortHub/security/advisories/new
+    url: https://github.com/solvaris-studio/PortHub/security/advisories/new
     about: Please report security issues privately.
   - name: Questions and ideas
-    url: https://github.com/DrummingBird1/PortHub/discussions
+    url: https://github.com/solvaris-studio/PortHub/discussions
     about: Ask and discuss in GitHub Discussions.

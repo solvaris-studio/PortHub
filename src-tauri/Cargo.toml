@@ -5,7 +5,7 @@ description = "Launcher for native PC ports of console games"
 edition = "2021"
 rust-version = "1.85"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/DrummingBird1/PortHub"
+repository = "https://github.com/solvaris-studio/PortHub"
 publish = false
 
 [lib]

@@ -5,7 +5,7 @@ import logo from "../assets/logo.svg";
 import { Icon } from "./Icon";
 import { errorText, useToast } from "./Toasts";
 
-export const REPO_URL = "https://github.com/DrummingBird1/PortHub";
+export const REPO_URL = "https://github.com/solvaris-studio/PortHub";
 
 export function AboutPage({ info }: { info: AppInfo | null }) {
   const { t } = useI18n();

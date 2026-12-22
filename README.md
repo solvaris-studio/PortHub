@@ -7,8 +7,8 @@
 <p align="center"><b>One safe place to install, update and launch native PC ports of classic console games.</b></p>
 
 <p align="center">
-  <a href="https://github.com/DrummingBird1/PortHub/actions/workflows/ci.yml"><img src="https://github.com/DrummingBird1/PortHub/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/DrummingBird1/PortHub/releases"><img src="https://img.shields.io/github/v/release/DrummingBird1/PortHub?include_prereleases&label=release" alt="Release"></a>
+  <a href="https://github.com/solvaris-studio/PortHub/actions/workflows/ci.yml"><img src="https://github.com/solvaris-studio/PortHub/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/solvaris-studio/PortHub/releases"><img src="https://img.shields.io/github/v/release/solvaris-studio/PortHub?include_prereleases&label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="License"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey" alt="Platforms">
 </p>
@@ -22,14 +22,14 @@ PortHub is built with the help of AI and reviewed by the developer.
 ## Download
 
 <p align="center">
-  <a href="https://github.com/DrummingBird1/PortHub/releases/latest/download/PortHub-windows-x64-setup.exe"><img src="https://img.shields.io/badge/Download-Windows%20installer-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
-  <a href="https://github.com/DrummingBird1/PortHub/releases/latest/download/PortHub-linux-x86_64.AppImage"><img src="https://img.shields.io/badge/Download-Linux%20AppImage-14B8A6?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux AppImage"></a>
-  <a href="https://github.com/DrummingBird1/PortHub/releases/latest/download/PortHub-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Linux%20.deb-6366F1?style=for-the-badge&logo=debian&logoColor=white" alt="Download Linux .deb"></a>
+  <a href="https://github.com/solvaris-studio/PortHub/releases/latest/download/PortHub-windows-x64-setup.exe"><img src="https://img.shields.io/badge/Download-Windows%20installer-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a>
+  <a href="https://github.com/solvaris-studio/PortHub/releases/latest/download/PortHub-linux-x86_64.AppImage"><img src="https://img.shields.io/badge/Download-Linux%20AppImage-14B8A6?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux AppImage"></a>
+  <a href="https://github.com/solvaris-studio/PortHub/releases/latest/download/PortHub-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Linux%20.deb-6366F1?style=for-the-badge&logo=debian&logoColor=white" alt="Download Linux .deb"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/DrummingBird1/PortHub/releases/latest"><img src="https://img.shields.io/github/v/release/DrummingBird1/PortHub?label=latest%20release&style=flat-square" alt="Latest release"></a>
-  &nbsp;<a href="https://github.com/DrummingBird1/PortHub/releases/latest">All downloads and release notes</a> · <a href="https://github.com/DrummingBird1/PortHub/releases/latest/download/SHA256SUMS">SHA256SUMS</a>
+  <a href="https://github.com/solvaris-studio/PortHub/releases/latest"><img src="https://img.shields.io/github/v/release/solvaris-studio/PortHub?label=latest%20release&style=flat-square" alt="Latest release"></a>
+  &nbsp;<a href="https://github.com/solvaris-studio/PortHub/releases/latest">All downloads and release notes</a> · <a href="https://github.com/solvaris-studio/PortHub/releases/latest/download/SHA256SUMS">SHA256SUMS</a>
 </p>
 
 The installers are not code-signed yet. See [Install](#install) for SmartScreen and checksum steps. [Code signing policy](docs/CODE_SIGNING.md)
@@ -74,7 +74,7 @@ All credit for these ports goes to their upstream teams. PortHub is an unofficia
 
 ## Install
 
-Download from [Releases](https://github.com/DrummingBird1/PortHub/releases):
+Download from [Releases](https://github.com/solvaris-studio/PortHub/releases):
 
 - **Windows:** `PortHub-windows-x64-setup.exe`. The installer is **not code-signed yet**, so SmartScreen may warn you. Click _More info_ → _Run anyway_.
 - **Linux / Steam Deck (desktop mode):** `PortHub-linux-x86_64.AppImage` (`chmod +x`, then run it) or `PortHub-linux-amd64.deb`.
@@ -164,4 +164,4 @@ The app is licensed under [GPL-3.0-or-later](LICENSE). The catalog manifests in 
 
 If this project is useful to you, you can support its development:
 
-[Ko-fi](https://ko-fi.com/idanlights) · [Buy Me a Coffee](https://buymeacoffee.com/MrIdan) · [Patreon](https://www.patreon.com/c/IdanLights)
+[Ko-fi](https://ko-fi.com/solvaris1) · [Buy Me a Coffee](https://buymeacoffee.com/solvaris) · [Patreon](https://www.patreon.com/c/Solvaris)
