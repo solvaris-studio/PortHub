@@ -4,7 +4,7 @@
 
 PortHub is an early preview. This page lists what has shipped, what is known to be missing and what may come next. It is a status list, not a promise: there are no dates, and items can change or be dropped. Release details are in the [CHANGELOG](CHANGELOG.md).
 
-## Shipped (0.0.2)
+## Shipped (0.0.3)
 
 - Library grid with generated cover art, search, console and installed filters, and sorting.
 - Game page with one main button that changes with the state (Install, Play, Update), install progress with speed and time left, and tabs for Overview, Mods, Updates and Files.

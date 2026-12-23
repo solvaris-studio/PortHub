@@ -1,6 +1,6 @@
 # PLAN
 
-## Status: 0.0.2 early preview
+## Status: 0.0.3 early preview
 
 Public at <https://github.com/solvaris-studio/PortHub>. Stack: Tauri 2 + React/TypeScript with a Rust core.
 
