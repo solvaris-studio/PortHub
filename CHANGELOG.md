@@ -2,6 +2,14 @@
 
 All notable changes to PortHub are listed here. PortHub is an early preview; versions below 1.0 may change behavior.
 
+## [Unreleased]
+
+### Security
+
+- PortHub refuses a ZIP whose two file lists disagree, or that lists a file twice or hides one. Nothing is written in that case.
+- Secure connections no longer trust certificates whose signing keys have leaked (the distrusted emSign intermediates). PortHub 0.0.2 could accept them.
+- Updated the ZIP library (`zip` 2.6.1 to 9.10.0), `cookie`, `serde_json` and `url`, and the development tools `vite`, `parse5` and `semver`, for published security advisories. PortHub never opened encrypted ZIP files or followed links inside them, so those two ZIP advisories did not affect it.
+
 ## [0.0.2] - 2026-10-18
 
 ### Added
