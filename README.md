@@ -6,6 +6,8 @@
 
 <p align="center"><b>One safe place to install, update and launch native PC ports of classic console games.</b></p>
 
+<p align="center"><b>English</b> · <a href="README.he.md">עברית</a></p>
+
 <p align="center">
   <a href="https://github.com/solvaris-studio/PortHub/actions/workflows/ci.yml"><img src="https://github.com/solvaris-studio/PortHub/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/solvaris-studio/PortHub/releases"><img src="https://img.shields.io/github/v/release/solvaris-studio/PortHub?include_prereleases&label=release" alt="Release"></a>
@@ -160,8 +162,29 @@ Releases are not code-signed yet. See the [code signing policy](docs/CODE_SIGNIN
 
 The app is licensed under [GPL-3.0-or-later](LICENSE). The catalog manifests in [`catalog/`](catalog) are released under [CC0-1.0](catalog/LICENSE). Game names and trademarks belong to their owners.
 
-## Support
+<!-- solvaris-links:start -->
 
-If this project is useful to you, you can support its development:
+---
 
-[Ko-fi](https://ko-fi.com/solvaris1) · [Buy Me a Coffee](https://buymeacoffee.com/solvaris) · [Patreon](https://www.patreon.com/c/Solvaris)
+<p align="center">
+  <b>Made by Solvaris</b><br>
+  <a href="https://solvaris-website.pages.dev/">More apps, games and extensions</a>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/@solvaris-studio"><img src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&amp;logoColor=white" alt="YouTube"></a>
+  <a href="https://www.instagram.com/sol.varis/"><img src="https://img.shields.io/badge/Instagram-E4405F?logo=instagram&amp;logoColor=white" alt="Instagram"></a>
+  <a href="https://www.tiktok.com/@solvaris1"><img src="https://img.shields.io/badge/TikTok-000000?logo=tiktok&amp;logoColor=white" alt="TikTok"></a>
+</p>
+
+<p align="center">
+  This project is free. If it helps you, you can support its development:
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/solvaris1"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&amp;logoColor=white" alt="Ko-fi"></a>
+  <a href="https://buymeacoffee.com/solvaris"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee"></a>
+  <a href="https://www.patreon.com/c/Solvaris"><img src="https://img.shields.io/badge/Patreon-FF424D?logo=patreon&amp;logoColor=white" alt="Patreon"></a>
+</p>
+
+<!-- solvaris-links:end -->
