@@ -2,13 +2,19 @@
 
 All notable changes to PortHub are listed here. PortHub is an early preview; versions below 1.0 may change behavior.
 
-## [Unreleased]
+## [0.0.3] - 2026-12-23
 
 ### Security
 
 - PortHub refuses a ZIP whose two file lists disagree, or that lists a file twice or hides one. Nothing is written in that case.
 - Secure connections no longer trust certificates whose signing keys have leaked (the distrusted emSign intermediates). PortHub 0.0.2 could accept them.
 - Updated the ZIP library (`zip` 2.6.1 to 9.10.0), `cookie`, `serde_json` and `url`, and the development tools `vite`, `parse5` and `semver`, for published security advisories. PortHub never opened encrypted ZIP files or followed links inside them, so those two ZIP advisories did not affect it.
+
+### Changed
+
+- Links in the app point to the project's current address, `solvaris-studio/PortHub`.
+- Updated Tauri to 2.12.5.
+- Building from source needs Rust 1.89 or newer.
 
 ## [0.0.2] - 2026-10-18
 
@@ -50,5 +56,6 @@ First public early preview.
 - Add to Steam (non-Steam shortcut, with a backup of `shortcuts.vdf`).
 - Windows NSIS installer, Linux AppImage and .deb, with SHA256SUMS.
 
+[0.0.3]: https://github.com/solvaris-studio/PortHub/releases/tag/v0.0.3
 [0.0.2]: https://github.com/solvaris-studio/PortHub/releases/tag/v0.0.2
 [0.0.1]: https://github.com/solvaris-studio/PortHub/releases/tag/v0.0.1

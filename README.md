@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey" alt="Platforms">
 </p>
 
-> **Early preview (0.0.2).** It works end to end, but expect rough edges. All catalog entries are marked _Unverified_ until maintainers have tested them.
+> **Early preview (0.0.3).** It works end to end, but expect rough edges. All catalog entries are marked _Unverified_ until maintainers have tested them.
 
 PortHub is built with the help of AI and reviewed by the developer.
 
