@@ -1,4 +1,5 @@
-//! Safe ZIP extraction: no absolute paths, no `..`, no symlinks, bounded size and entry count.
+//! Safe ZIP extraction: no absolute paths, no `..`, no symlinks, bounded size and entry count,
+//! and no archive whose two file lists disagree.
 
 use std::fs::{self, File};
 use std::io::{self, Read, Seek};
@@ -67,11 +68,15 @@ pub fn extract_zip<R: Read + Seek>(
     if zip.len() > limits.max_entries {
         return Err(ExtractError::TooLarge(format!("{} entries", zip.len())));
     }
+    // A ZIP lists every file twice: next to its data and in the central directory. Refuse an
+    // archive where the two differ, or where a file is listed twice, hidden or overlapping:
+    // another tool (a virus scanner, for example) could see other files than the ones we write.
+    zip.validate_header_consistency()?;
     // Pre-scan: validate every name and the declared total size before writing anything.
     let mut declared: u64 = 0;
     for i in 0..zip.len() {
         let f = zip.by_index_raw(i)?;
-        let name = f.name().to_owned();
+        let name = f.name()?.into_owned();
         if f.unix_mode().is_some_and(|m| m & S_IFMT == S_IFLNK) {
             return Err(ExtractError::Symlink(name));
         }
@@ -89,8 +94,8 @@ pub fn extract_zip<R: Read + Seek>(
     let mut files = Vec::new();
     for i in 0..zip.len() {
         let mut f = zip.by_index(i)?;
-        let rel =
-            safe_relative(f.name()).ok_or_else(|| ExtractError::UnsafePath(f.name().into()))?;
+        let name = f.name()?.into_owned();
+        let rel = safe_relative(&name).ok_or(ExtractError::UnsafePath(name))?;
         let out = dest.join(&rel);
         if f.is_dir() {
             fs::create_dir_all(&out)?;
@@ -267,6 +272,82 @@ mod tests {
             extract_zip(c, dir.path(), Limits::default()),
             Err(ExtractError::Symlink(_))
         ));
+    }
+
+    /// Overwrite the `nth` place where `from` appears in the raw archive (same length, so nothing moves).
+    fn patch(zip: Cursor<Vec<u8>>, from: &[u8], to: &[u8], nth: usize) -> Cursor<Vec<u8>> {
+        assert_eq!(from.len(), to.len());
+        let mut bytes = zip.into_inner();
+        let at = (0..=bytes.len() - from.len())
+            .filter(|&i| bytes[i..].starts_with(from))
+            .nth(nth)
+            .unwrap();
+        bytes[at..at + to.len()].copy_from_slice(to);
+        Cursor::new(bytes)
+    }
+
+    /// Fails before anything is written, because the archive contradicts itself.
+    fn assert_refused(zip: Cursor<Vec<u8>>, why: &str) {
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("out");
+        let err = extract_zip(zip, &dest, Limits::default()).unwrap_err();
+        assert!(matches!(err, ExtractError::Zip(_)), "{why}: {err}");
+        assert!(!dest.exists(), "{why}: nothing may be written");
+    }
+
+    #[test]
+    fn rejects_archives_whose_two_file_lists_disagree() {
+        // The name next to the data comes first, the one in the central directory second.
+        let z = || make_zip(&[("good.exe", b"MZ fake"), ("data.txt", b"hi")]);
+        assert_eq!(
+            extract_zip(z(), tempfile::tempdir().unwrap().path(), Limits::default()).unwrap(),
+            ["good.exe", "data.txt"]
+        );
+        assert_refused(patch(z(), b"good.exe", b"evil.exe", 0), "local name");
+        assert_refused(patch(z(), b"good.exe", b"evil.exe", 1), "central name");
+    }
+
+    #[test]
+    fn rejects_a_file_listed_twice() {
+        let z = make_zip(&[("one.txt", b"1"), ("two.txt", b"2")]);
+        let z = patch(z, b"two.txt", b"one.txt", 0);
+        assert_refused(patch(z, b"two.txt", b"one.txt", 0), "duplicate name");
+    }
+
+    #[test]
+    fn rejects_a_file_missing_from_the_central_directory() {
+        // Turn the second central record into the end of the first one's comment.
+        let mut bytes = make_zip(&[("one.txt", b"1"), ("two.txt", b"2")]).into_inner();
+        let records: Vec<usize> = (0..bytes.len() - 4)
+            .filter(|&i| bytes[i..].starts_with(b"PK\x01\x02"))
+            .collect();
+        let end = (0..bytes.len() - 4)
+            .find(|&i| bytes[i..].starts_with(b"PK\x05\x06"))
+            .unwrap();
+        let hidden = u16::try_from(end - records[1]).unwrap();
+        bytes[records[0] + 32..records[0] + 34].copy_from_slice(&hidden.to_le_bytes());
+        for count in [end + 8, end + 10] {
+            bytes[count..count + 2].copy_from_slice(&1u16.to_le_bytes());
+        }
+        assert_refused(Cursor::new(bytes), "hidden file");
+    }
+
+    #[test]
+    fn rejects_a_symlink_with_a_huge_declared_size() {
+        let mut w = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        w.add_symlink("link", "target", SimpleFileOptions::default())
+            .unwrap();
+        let mut bytes = w.finish().unwrap().into_inner();
+        for (signature, size) in [(b"PK\x03\x04", 22), (b"PK\x01\x02", 24)] {
+            let at = (0..bytes.len() - 4)
+                .find(|&i| bytes[i..].starts_with(signature))
+                .unwrap();
+            bytes[at + size..at + size + 4].copy_from_slice(&0xFFFF_FFF0u32.to_le_bytes());
+        }
+        let dir = tempfile::tempdir().unwrap();
+        let dest = dir.path().join("out");
+        assert!(extract_zip(Cursor::new(bytes), &dest, Limits::default()).is_err());
+        assert!(!dest.exists());
     }
 
     fn make_tar_gz(
